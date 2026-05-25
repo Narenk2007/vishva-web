@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishva K. - Electrical & Embedded Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #005d8f;
+            --primary-light: #0077b5;
+            --secondary-bg: #f6f3f2;
+            --light-bg: #fcf9f8;
+            --dark-text: #1c1b1b;
+            --gray-text: #404850;
+            --light-gray: #707881;
+            --border-color: #e0e0e0;
+            --light-blue: #cde5ff;
+            --blue-overlay: rgba(0, 93, 143, 0.1);
+            --white-overlay: rgba(255, 255, 255, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--gray-text);
+            line-height: 1.6;
+            background: var(--light-bg);
+        }
+
+        /* Header/Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(252, 249, 248, 0.95);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(90deg, rgb(252, 249, 248) 0%, rgb(252, 249, 248) 100%);
+            padding: 100px 40px;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-left {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            width: 536px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 17px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+            transform: rotate(2deg);
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .award-badge {
+            position: absolute;
+            bottom: -14.81px;
+            left: -14.81px;
+            background: white;
+            border: 1px solid #bfc7d1;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 200px;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .award-badge-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .award-badge-text {
+            font-weight: 500;
+            color: var(--gray-text);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            background: #cde5ff;
+            padding: 4px 16px;
+            border-radius: 9999px;
+            width: fit-content;
+            font-weight: 600;
+            color: #001d32;
+            font-size: 14px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--dark-text);
+            letter-spacing: -0.96px;
+        }
+
+        .hero-title-accent {
+            color: var(--primary-color);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--light-gray);
+            line-height: 1.5;
+            max-width: 512px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 12px rgba(0, 119, 181, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: var(--blue-overlay);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: var(--secondary-bg);
+            padding: 96px 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--dark-text);
+            letter-spacing: -0.32px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            text-align: center;
+            max-width: 672px;
+            margin: 0 auto 48px;
+            line-height: 1.5;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .achievement-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 33px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .achievement-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--blue-overlay);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 28px;
+        }
+
+        .achievement-card.featured {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-card.featured .achievement-icon {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .achievement-card.featured .achievement-title {
+            color: white;
+        }
+
+        .achievement-card.featured .achievement-subtitle {
+            color: var(--light-blue);
+        }
+
+        .achievement-card.featured .achievement-text {
+            color: white;
+            opacity: 0.9;
+        }
+
+        .achievement-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-text);
+            line-height: 1.3;
+        }
+
+        .achievement-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 0.14px;
+        }
+
+        .achievement-text {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .ieee-banner {
+            background: white;
+            border: 1px solid #bfc7d1;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .ieee-icon {
+            width: 24px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .ieee-text {
+            font-size: 16px;
+            color: var(--dark-text);
+            line-height: 1.5;
+        }
+
+        .ieee-text strong {
+            font-weight: 700;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 96px 40px;
+            background: white;
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .projects-title-group {
+            max-width: 672px;
+        }
+
+        .projects-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark-text);
+            letter-spacing: -0.32px;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .projects-subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .projects-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .project-tag {
+            background: var(--blue-overlay);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 0.14px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 307px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .project-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-text);
+            line-height: 1.3;
+        }
+
+        .project-category {
+            background: #d6e3ff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #001b3d;
+        }
+
+        .project-description {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .project-progress {
+            width: 100%;
+            height: 4px;
+            background: #eae7e7;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .project-progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 9999px;
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--primary-light);
+        }
+
+        .small-projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .small-project-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 33px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .small-project-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-text);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .small-project-text {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .small-project-tag {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: #1c1b1b;
+            color: white;
+            padding: 96px 40px;
+        }
+
+        .experience-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .experience-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .experience-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fcf9f8;
+            letter-spacing: -0.32px;
+            line-height: 1.25;
+        }
+
+        .experience-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .experience-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .experience-details {
+            flex: 1;
+        }
+
+        .experience-role {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fcf9f8;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .experience-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light-blue);
+            letter-spacing: 0.14px;
+            margin-bottom: 8px;
+        }
+
+        .experience-text {
+            font-size: 18px;
+            color: rgba(229, 226, 225, 0.8);
+            line-height: 1.5;
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .experience-list-item {
+            display: flex;
+            gap: 12px;
+            font-size: 16px;
+            color: #fcf9f8;
+        }
+
+        .experience-list-item::before {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .experience-link {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--light-blue);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .experience-link:hover {
+            color: white;
+        }
+
+        .experience-right {
+            position: relative;
+            height: 660px;
+            background: rgba(255, 255, 255, 0);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .experience-image-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .experience-image-overlay svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .experience-badge {
+            position: absolute;
+            right: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-light);
+            padding: 32px;
+            border-radius: 12px;
+            max-width: 240px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+            color: white;
+            z-index: 10;
+        }
+
+        .experience-badge-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .experience-badge-text {
+            font-size: 16px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* Hobbies Section */
+        .hobbies {
+            background: var(--light-bg);
+            padding: 96px 40px;
+        }
+
+        .hobbies-content {
+            display: flex;
+            gap: 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .hobbies-left {
+            flex: 0 0 352px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hobbies-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark-text);
+            letter-spacing: -0.32px;
+            line-height: 1.25;
+        }
+
+        .hobbies-text {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .hobbies-quote {
+            background: rgba(0, 93, 143, 0.05);
+            border: 1px solid rgba(0, 93, 143, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            font-style: italic;
+            color: var(--gray-text);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .hobbies-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .hobby-card {
+            background: white;
+            border: 1px solid #bfc7d1;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hobby-icon {
+            font-size: 24px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hobby-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-text);
+            letter-spacing: 0.14px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: white;
+            padding: 96px 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 48px auto 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 33px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 18px;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .testimonial-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-text);
+            letter-spacing: 0.14px;
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--light-gray);
+        }
+
+        .testimonial-quote-mark {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 32px;
+            opacity: 0.2;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: var(--secondary-bg);
+            padding: 96px 40px;
+        }
+
+        .faq-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--dark-text);
+            letter-spacing: -0.32px;
+            margin-bottom: 48px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #bfc7d1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f9f9f9;
+        }
+
+        .faq-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-text);
+            letter-spacing: 0.14px;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 12px;
+            height: 7.4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            font-size: 16px;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background: #f9f9f9;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer-text {
+            padding: 24px;
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-bg);
+            border-top: 1px solid #bfc7d1;
+            padding: 49px 40px 48px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-left {
+            max-width: 448px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .footer-description {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.5;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-text);
+            letter-spacing: 0.14px;
+        }
+
+        .footer-links-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-link-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-link-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-text);
+            letter-spacing: 0.14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 33px;
+            border-top: 1px solid #bfc7d1;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: var(--light-gray);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-social {
+            width: 18px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .footer-social:hover {
+            color: var(--primary-color);
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: white;
+            padding: 96px 40px;
+            display: none;
+        }
+
+        .contact-form-section.active {
+            display: block;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--dark-text);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 12px 32px;
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 24px;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-color);
+        }
+
+        .form-submit:disabled {
+            background: var(--light-gray);
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero-left {
+                order: 2;
+            }
+
+            .hero-right {
+                order: 1;
+            }
+
+            .experience-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hobbies-content {
+                flex-direction: column;
+                gap: 48px;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .small-projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 20px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 100px 20px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .projects-title {
+                font-size: 24px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .small-projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hobbies-content {
+                gap: 32px;
+            }
+
+            .hero-image-wrapper {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .experience-right {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 8px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .footer-links-section {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Vishva K.</div>
+            <nav class="nav-links">
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <button class="contact-btn" onclick="scrollToContact()">Contact Me</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="hero-image-wrapper">
+                        <div class="hero-image">
+                            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.9" />
+                                        <stop offset="100%" style="stop-color:#0066ff;stop-opacity:0.9" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- PCB Circuit Board Pattern -->
+                                <path d="M 50 100 L 350 100 L 350 300 L 50 300 Z" fill="none" stroke="url(#heroGrad)" stroke-width="2.5" opacity="0.6"/>
+                                <!-- Vertical circuit lines -->
+                                <line x1="100" y1="100" x2="100" y2="300" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="150" y1="100" x2="150" y2="300" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="200" y1="100" x2="200" y2="300" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="250" y1="100" x2="250" y2="300" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="300" y1="100" x2="300" y2="300" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <!-- Horizontal circuit lines -->
+                                <line x1="50" y1="150" x2="350" y2="150" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="50" y1="200" x2="350" y2="200" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <line x1="50" y1="250" x2="350" y2="250" stroke="url(#heroGrad)" stroke-width="2" opacity="0.5"/>
+                                <!-- Main chip -->
+                                <rect x="160" y="160" width="80" height="80" rx="5" fill="none" stroke="#00d4ff" stroke-width="2.5"/>
+                                <circle cx="200" cy="200" r="20" fill="#00d4ff" opacity="0.3"/>
+                                <!-- Connection nodes -->
+                                <circle cx="100" cy="150" r="6" fill="#00d4ff"/>
+                                <circle cx="300" cy="150" r="6" fill="#00d4ff"/>
+                                <circle cx="100" cy="250" r="6" fill="#00d4ff"/>
+                                <circle cx="300" cy="250" r="6" fill="#00d4ff"/>
+                                <!-- Active component indicators -->
+                                <circle cx="75" cy="175" r="4" fill="#00ff88" opacity="0.8"/>
+                                <circle cx="325" cy="225" r="4" fill="#00ff88" opacity="0.8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="award-badge">
+                        <div class="award-badge-title">⭐ Award Winner</div>
+                        <div class="award-badge-text">Recognized by IIT Palakkad for innovation.</div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <span class="hero-tag">Electrical & Embedded Engineer</span>
+                    <h1 class="hero-title">Engineer. Innovator. <span class="hero-title-accent">Problem Solver.</span></h1>
+                    <p class="hero-subtitle">Building intelligent electrical and embedded solutions that combine innovation, efficiency, and real-world impact.</p>
+                    <p class="hero-description">Vishva K is an EEE graduate with hands-on experience in IoT, PCB design, and smart automation. Focused on driving smarter industries through futuristic engineering.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="document.querySelector('#projects').scrollIntoView({behavior: 'smooth'})">
+                            Explore Projects →
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToContact()">Connect Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="achievements" id="achievements">
+            <div class="container">
+                <h2 class="section-title">Recognized for Innovation & Technical Excellence</h2>
+                <p class="section-subtitle">From national-level competitions to industry-focused engineering projects, Vishva has consistently demonstrated technical creativity.</p>
+                
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏅</div>
+                        <h3 class="achievement-title">Runner-Up</h3>
+                        <p class="achievement-subtitle">Covakathon 2021 (IIT Palakkad)</p>
+                        <p class="achievement-text">Developed an Automatic Intravenous Drip Monitoring System for remote patient healthcare.</p>
+                    </div>
+                    <div class="achievement-card featured">
+                        <div class="achievement-icon">🚀</div>
+                        <h3 class="achievement-title">Incubation Opportunity</h3>
+                        <p class="achievement-subtitle">IIT Palakkad</p>
+                        <p class="achievement-text">Selected for healthcare prototype incubation following exceptional technical merit and market potential.</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏆</div>
+                        <h3 class="achievement-title">1st Prize</h3>
+                        <p class="achievement-subtitle">National Level Expo</p>
+                        <p class="achievement-text">Awarded top honors for the Hybrid Electric & Solar Bicycle innovation.</p>
+                    </div>
+                </div>
+
+                <div class="ieee-banner">
+                    <div class="ieee-icon"></div>
+                    <div class="ieee-text">
+                        <strong>Active Member of IEEE</strong> - Networking and contributing to global engineering standards.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <div class="container">
+                <div class="projects-header">
+                    <div class="projects-title-group">
+                        <h2 class="projects-title">Engineering Projects That Solve Real Problems</h2>
+                        <p class="projects-subtitle">Focusing on automation, sustainability, and intelligent monitoring systems.</p>
+                    </div>
+                    <div class="projects-tags">
+                        <span class="project-tag">IoT</span>
+                        <span class="project-tag">EV</span>
+                        <span class="project-tag">Embedded</span>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="carGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0.95" />
+                                        <stop offset="100%" style="stop-color:#0099ff;stop-opacity:0.95" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Road -->
+                                <rect x="0" y="280" width="600" height="80" fill="rgba(0,0,0,0.1)"/>
+                                <line x1="0" y1="320" x2="600" y2="320" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="20,20"/>
+                                <!-- Car Body -->
+                                <path d="M 120 240 L 480 240 L 500 200 L 500 150 L 480 130 L 120 130 L 100 150 L 100 200 Z" fill="url(#carGrad)" stroke="#00ff88" stroke-width="2.5"/>
+                                <!-- Car roof -->
+                                <ellipse cx="300" cy="140" rx="120" ry="25" fill="url(#carGrad)" opacity="0.8"/>
+                                <!-- Front wheels -->
+                                <circle cx="180" cy="330" r="40" fill="none" stroke="#00ff88" stroke-width="3"/>
+                                <circle cx="180" cy="330" r="30" fill="#333333" opacity="0.6"/>
+                                <circle cx="180" cy="330" r="20" fill="rgba(255,255,255,0.1)"/>
+                                <!-- Rear wheels -->
+                                <circle cx="420" cy="330" r="40" fill="none" stroke="#00ff88" stroke-width="3"/>
+                                <circle cx="420" cy="330" r="30" fill="#333333" opacity="0.6"/>
+                                <circle cx="420" cy="330" r="20" fill="rgba(255,255,255,0.1)"/>
+                                <!-- Windows -->
+                                <rect x="150" y="150" width="70" height="35" rx="8" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="1.5"/>
+                                <rect x="280" y="150" width="70" height="35" rx="8" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="1.5"/>
+                                <rect x="380" y="150" width="70" height="35" rx="8" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="1.5"/>
+                                <!-- Headlights -->
+                                <circle cx="110" cy="185" r="12" fill="#ffff00"/>
+                                <circle cx="110" cy="185" r="8" fill="#ffff00" opacity="0.6"/>
+                                <!-- Taillights -->
+                                <circle cx="490" cy="175" r="10" fill="#ff4444"/>
+                                <circle cx="490" cy="195" r="10" fill="#ff4444"/>
+                                <!-- RFID antenna -->
+                                <line x1="300" y1="100" x2="300" y2="60" stroke="#00ff88" stroke-width="2.5"/>
+                                <circle cx="300" cy="50" r="15" fill="none" stroke="#00ff88" stroke-width="2"/>
+                                <circle cx="300" cy="50" r="25" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.5"/>
+                                <!-- Battery indicator -->
+                                <rect x="530" y="170" width="15" height="25" rx="2" fill="none" stroke="#00ff88" stroke-width="2"/>
+                                <rect x="533" y="175" width="9" height="15" fill="#00ff88"/>
+                            </svg>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Smart E-Car with RFID</h3>
+                                <span class="project-category">Futuristic EV</span>
+                            </div>
+                            <p class="project-description">Innovative concept featuring RFID authentication and a unique On-Road Charging System with real-time battery monitoring.</p>
+                            <div class="project-progress">
+                                <div class="project-progress-bar" style="width: 100%;"></div>
+                            </div>
+                            <a href="#" class="project-link">View Details →</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="solarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ffdd00;stop-opacity:0.95" />
+                                        <stop offset="100%" style="stop-color:#ff8800;stop-opacity:0.95" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Sky -->
+                                <rect width="600" height="200" fill="rgba(100,150,255,0.15)"/>
+                                <!-- Ground -->
+                                <rect y="200" width="600" height="200" fill="rgba(100,100,100,0.1)"/>
+                                <!-- Sun -->
+                                <circle cx="500" cy="60" r="45" fill="#ffdd00" opacity="0.95"/>
+                                <line x1="500" y1="20" x2="500" y2="0" stroke="#ffdd00" stroke-width="4" opacity="0.7"/>
+                                <line x1="500" y1="140" x2="500" y2="160" stroke="#ffdd00" stroke-width="4" opacity="0.7"/>
+                                <line x1="545" y1="60" x2="565" y2="60" stroke="#ffdd00" stroke-width="4" opacity="0.7"/>
+                                <line x1="455" y1="60" x2="435" y2="60" stroke="#ffdd00" stroke-width="4" opacity="0.7"/>
+                                <!-- Solar Panel Stand -->
+                                <rect x="140" y="240" width="320" height="20" rx="5" fill="rgba(100,100,100,0.3)"/>
+                                <polygon points="140,240 145,180 455,180 460,240" fill="rgba(100,100,100,0.2)"/>
+                                <!-- Solar Panel -->
+                                <rect x="150" y="100" width="300" height="150" rx="8" fill="url(#solarGrad)" stroke="#ff8800" stroke-width="3"/>
+                                <!-- Solar cells grid -->
+                                <g opacity="0.6">
+                                    <line x1="175" y1="100" x2="175" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="200" y1="100" x2="200" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="225" y1="100" x2="225" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="250" y1="100" x2="250" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="275" y1="100" x2="275" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="300" y1="100" x2="300" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="325" y1="100" x2="325" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="350" y1="100" x2="350" y2="250" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="150" y1="125" x2="450" y2="125" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="150" y1="150" x2="450" y2="150" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="150" y1="175" x2="450" y2="175" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="150" y1="200" x2="450" y2="200" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="150" y1="225" x2="450" y2="225" stroke="#ffffff" stroke-width="1.5"/>
+                                </g>
+                                <!-- Power output/connection -->
+                                <line x1="450" y1="175" x2="520" y2="175" stroke="#00ff88" stroke-width="3"/>
+                                <circle cx="520" cy="175" r="12" fill="#00ff88"/>
+                                <!-- Monitoring display -->
+                                <rect x="50" y="300" width="90" height="70" rx="5" fill="rgba(0,150,255,0.2)" stroke="#0099ff" stroke-width="2"/>
+                                <text x="95" y="325" text-anchor="middle" font-size="12" fill="#0099ff" font-weight="bold">98%</text>
+                                <line x1="55" y1="340" x2="135" y2="340" stroke="#0099ff" stroke-width="1" opacity="0.5"/>
+                                <!-- AI/ML indicator -->
+                                <circle cx="420" cy="320" r="8" fill="none" stroke="#00ff88" stroke-width="2"/>
+                                <circle cx="420" cy="320" r="15" fill="none" stroke="#00ff88" stroke-width="1" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Solar PV Diagnosis</h3>
+                                <span class="project-category">Machine Intelligence</span>
+                            </div>
+                            <p class="project-description">Advanced fault-detection system utilizing ML algorithms for the prognostics and diagnosis of solar energy infrastructure.</p>
+                            <div class="project-progress">
+                                <div class="project-progress-bar" style="width: 100%;"></div>
+                            </div>
+                            <a href="#" class="project-link">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="small-projects-grid">
+                    <div class="small-project-card">
+                        <h3 class="small-project-title">Hybrid Electric & Solar Bicycle</h3>
+                        <p class="small-project-text">Eco-friendly transportation project awarded National 1st Prize.</p>
+                        <span class="small-project-tag">🌱 Sustainability</span>
+                    </div>
+                    <div class="small-project-card">
+                        <h3 class="small-project-title">IV Drip Monitoring</h3>
+                        <p class="small-project-text">IoT healthcare solution for automated patient safety and fluid monitoring.</p>
+                        <span class="small-project-tag">🏥 Healthcare</span>
+                    </div>
+                    <div class="small-project-card">
+                        <h3 class="small-project-title">IoT Soldier Health</h3>
+                        <p class="small-project-text">Real-time health tracking and geolocation for defense personnel safety.</p>
+                        <span class="small-project-tag">🛡️ Defense Tech</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience" id="experience">
+            <div class="experience-content">
+                <div class="experience-left">
+                    <h2 class="experience-title">Industrial Experience</h2>
+                    <div class="experience-item">
+                        <div class="experience-icon">⚡</div>
+                        <div class="experience-details">
+                            <h3 class="experience-role">Electrical Technician</h3>
+                            <p class="experience-company">Verizon</p>
+                            <p class="experience-text">Gained practical exposure to high-scale industrial operations, technical maintenance, and critical system-level troubleshooting in a corporate infrastructure environment.</p>
+                            <ul class="experience-list">
+                                <li class="experience-list-item">Optimized system-level electrical operations for high uptime.</li>
+                                <li class="experience-list-item">Managed complex maintenance schedules for industrial equipment.</li>
+                                <li class="experience-list-item">Conducted rapid troubleshooting to resolve technical failures.</li>
+                            </ul>
+                            <a href="#" class="experience-link">Download Resume ↓</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-right">
+                    <div class="experience-image-overlay">
+                        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Worker Illustration -->
+                            <!-- Head -->
+                            <circle cx="300" cy="90" r="50" fill="#ffccaa" opacity="0.9"/>
+                            <!-- Hard Hat -->
+                            <ellipse cx="300" cy="75" rx="60" ry="45" fill="#ffdd00" opacity="0.95"/>
+                            <rect x="280" y="50" width="40" height="30" rx="3" fill="#ff9900" opacity="0.8"/>
+                            <!-- Face -->
+                            <circle cx="290" cy="85" r="5" fill="#333333"/>
+                            <circle cx="310" cy="85" r="5" fill="#333333"/>
+                            <!-- Body -->
+                            <rect x="270" y="145" width="60" height="110" rx="12" fill="#4d4dff" opacity="0.9" stroke="#0033cc" stroke-width="2"/>
+                            <!-- Shirt details -->
+                            <rect x="280" y="155" width="40" height="60" fill="rgba(255,255,255,0.15)"/>
+                            <!-- Arms -->
+                            <rect x="200" y="160" width="70" height="28" rx="14" fill="#ffccaa" opacity="0.85"/>
+                            <rect x="330" y="160" width="70" height="28" rx="14" fill="#ffccaa" opacity="0.85"/>
+                            <!-- Hand tools in hands -->
+                            <circle cx="195" cy="175" r="12" fill="#ff8800" opacity="0.8"/>
+                            <circle cx="405" cy="175" r="12" fill="#ff8800" opacity="0.8"/>
+                            <!-- Pants -->
+                            <rect x="280" y="255" width="25" height="85" rx="8" fill="#333333" opacity="0.8"/>
+                            <rect x="295" y="255" width="25" height="85" rx="8" fill="#333333" opacity="0.8"/>
+                            <!-- Boots -->
+                            <ellipse cx="292" cy="350" rx="18" ry="15" fill="#1a1a1a" opacity="0.9"/>
+                            <ellipse cx="308" cy="350" rx="18" ry="15" fill="#1a1a1a" opacity="0.9"/>
+                            <!-- Tool belt -->
+                            <rect x="270" y="255" width="60" height="18" rx="5" fill="#996633" opacity="0.7"/>
+                            <!-- Tools on belt -->
+                            <rect x="280" y="258" width="8" height="12" fill="#ffaa00" opacity="0.8"/>
+                            <rect x="300" y="258" width="8" height="12" fill="#ff5500" opacity="0.8"/>
+                            <rect x="320" y="258" width="8" height="12" fill="#ffaa00" opacity="0.8"/>
+                            <!-- Wrench in hand -->
+                            <g opacity="0.8">
+                                <rect x="165" y="170" width="25" height="8" rx="4" fill="#ff8800"/>
+                                <circle cx="160" cy="174" r="10" fill="none" stroke="#ff8800" stroke-width="2"/>
+                            </g>
+                            <!-- Safety vest elements -->
+                            <path d="M 260 160 L 265 180 L 260 200" fill="none" stroke="#ffff00" stroke-width="3" opacity="0.7"/>
+                            <path d="M 340 160 L 335 180 L 340 200" fill="none" stroke="#ffff00" stroke-width="3" opacity="0.7"/>
+                            <!-- Background industry elements -->
+                            <g opacity="0.4">
+                                <rect x="60" y="400" width="100" height="150" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="2" rx="5"/>
+                                <line x1="70" y1="425" x2="150" y2="425" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                                <line x1="70" y1="450" x2="150" y2="450" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                                <line x1="70" y1="475" x2="150" y2="475" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                                <circle cx="450" cy="500" r="70" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+                                <rect x="420" y="600" width="80" height="120" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="2" rx="5"/>
+                            </g>
+                            <!-- Power/Energy indicators -->
+                            <circle cx="300" cy="30" r="8" fill="#ffff00" opacity="0.7"/>
+                            <line x1="300" y1="15" x2="300" y2="0" stroke="#ffff00" stroke-width="2.5" opacity="0.6"/>
+                            <line x1="315" y1="25" x2="330" y2="15" stroke="#ffff00" stroke-width="2.5" opacity="0.6"/>
+                            <line x1="285" y1="25" x2="270" y2="15" stroke="#ffff00" stroke-width="2.5" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="experience-badge">
+                        <div class="experience-badge-title">Industrial</div>
+                        <div class="experience-badge-text">Execution & Maintenance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section class="hobbies">
+            <div class="hobbies-content">
+                <div class="hobbies-left">
+                    <h2 class="hobbies-title">Beyond Engineering</h2>
+                    <p class="hobbies-text">Innovation doesn't stop at work. Vishva enjoys exploring technologies and ideas that shape the future.</p>
+                    <div class="hobbies-quote">"Curiosity and continuous learning are what drive both personal growth and professional success."</div>
+                </div>
+                <div class="hobbies-grid">
+                    <div class="hobby-card">
+                        <div class="hobby-icon">⚙️</div>
+                        <div class="hobby-name">Automation Tech</div>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🔋</div>
+                        <div class="hobby-name">EV & Energy</div>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🔌</div>
+                        <div class="hobby-name">Circuit Design</div>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🎓</div>
+                        <div class="hobby-name">Tech Workshops</div>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">💻</div>
+                        <div class="hobby-name">New Software</div>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🚀</div>
+                        <div class="hobby-name">Future Startups</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">What People Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-mark">"</div>
+                        <p class="testimonial-quote">"Vishva consistently brings innovative thinking and technical dedication into every project he works on."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">👨‍🏫</div>
+                            <div>
+                                <div class="testimonial-name">Project Mentor</div>
+                                <div class="testimonial-role">Academic Lead</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-mark">"</div>
+                        <p class="testimonial-quote">"A quick learner with excellent problem-solving skills and strong leadership qualities."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">👨‍💼</div>
+                            <div>
+                                <div class="testimonial-name">Team Collaborator</div>
+                                <div class="testimonial-role">Engineering Peer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq">
+            <div class="faq-content">
+                <h2 class="faq-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span class="faq-text">What are Vishva's core engineering specializations?</span>
+                            <span class="faq-toggle">⌃</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Vishva specializes in IoT systems, PCB design, smart automation, EV technology, and embedded systems. His expertise spans from hardware design to system-level integration.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span class="faq-text">Tell me about the award from IIT Palakkad.</span>
+                            <span class="faq-toggle">⌃</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Vishva was selected for an incubation opportunity at IIT Palakkad's healthcare innovation program for developing an Automatic Intravenous Drip Monitoring System. He also achieved runner-up status at the Covakathon 2021 competition.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span class="faq-text">What is his industrial background?</span>
+                            <span class="faq-toggle">⌃</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Vishva worked as an Electrical Technician at Verizon, gaining hands-on experience in industrial operations, system maintenance, and troubleshooting at enterprise scale. He optimized electrical systems for high uptime and managed complex maintenance schedules.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span class="faq-text">Is Vishva open to new professional opportunities?</span>
+                            <span class="faq-toggle">⌃</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Yes! Vishva is actively seeking opportunities in EV technology, IoT systems, startup environments, and innovative engineering projects. Feel free to reach out through the contact form below to discuss potential collaborations.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section" id="contact">
+            <div class="form-container">
+                <h2 class="form-title">Get In Touch</h2>
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name *</label>
+                        <input class="form-input" id="name" type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input class="form-input" id="email" type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number *</label>
+                        <input class="form-input" id="phone" type="tel" placeholder="+91 XXXXXXXXXX" required>
+                    </div>
+                    <button class="form-submit" type="submit">Send Message</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <h3 class="footer-name">Vishva K.</h3>
+                    <p class="footer-description">Building Future-Ready Engineering Solutions. Driven by innovation, technical excellence, and a vision for smarter technology.</p>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">📧 vv399499@gmail.com</div>
+                        <div class="footer-contact-item">📱 +91 6382937418</div>
+                    </div>
+                </div>
+                <div class="footer-links-section">
+                    <div class="footer-link-group">
+                        <h4 class="footer-link-title">Links</h4>
+                        <div class="footer-links">
+                            <a href="#" class="footer-link">LinkedIn</a>
+                            <a href="#" class="footer-link">GitHub</a>
+                            <a href="#" class="footer-link">Resume</a>
+                        </div>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4 class="footer-link-title">Projects</h4>
+                        <div class="footer-links">
+                            <a href="#projects" class="footer-link">Smart E-Car</a>
+                            <a href="#projects" class="footer-link">Solar Diagnosis</a>
+                            <a href="#projects" class="footer-link">IoT Health</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 Vishva K. Engineering Portfolio. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social">f</a>
+                    <a href="#" class="footer-social">𝕏</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToContact() {
+            const contactSection = document.getElementById('contact');
+            const contactFormSection = document.querySelector('.contact-form-section');
+            contactFormSection.classList.add('active');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('open');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const formMessage = document.getElementById('formMessage');
+            const submitBtn = document.querySelector('.form-submit');
+
+            // Validate inputs
+            if (!name || !email || !phone) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Simulate form submission (no backend required)
+            setTimeout(() => {
+                showMessage('Thank you! Your message has been received. We\'ll get back to you soon.', 'success');
+                document.getElementById('contactForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+
+                // Hide message after 3 seconds
+                setTimeout(() => {
+                    formMessage.classList.remove('success', 'error');
+                }, 3000);
+            }, 1000);
+        }
+
+        function showMessage(message, type) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${type}`;
+        }
+
+        // Smooth scroll behavior for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#contact') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Close contact form when scrolling away
+        window.addEventListener('scroll', () => {
+            const contactSection = document.getElementById('contact');
+            const contactFormSection = document.querySelector('.contact-form-section');
+            const rect = contactSection.getBoundingClientRect();
+            
+            if (rect.bottom < 0 || rect.top > window.innerHeight) {
+                contactFormSection.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
